@@ -1,4 +1,3 @@
-</html>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -15,11 +14,20 @@
 
     <!-- Bagian Navbar -->
     <nav>
-        <a href="#" class="logo-text">NUSARI</a> 
-        <ul class="nav-links">
-            <li><a href="#">Beranda</a></li>
-            <li><a href="#">Kalender</a></li>
-            <li><a href="#">Tentang</a></li>
+        <a href="index.html" class="logo-text">NUSARI</a>
+
+        <!-- Tombol Hamburger (Otomatis muncul di HP) -->
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Buka Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active">Beranda</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="#kontak">Kontak</a></li>
         </ul>
     </nav>
 
@@ -42,12 +50,12 @@
             
             <!-- Foto 1 -->
             <div class="item-rapat">
-                <img src="img/keluarga.png" alt="Mawinten">
+                <img src="img/p7.jpg" alt="Foto 1">
                 <div class="overlay-rapat">
-                    <span></span>
+                    <span>Lihat Foto</span>
                 </div>
                 <div class="data-sembunyi">
-                    <h3></h3>
+                    <h3>Dokumentasi 1</h3>
                     <p>Oktober 2026</p>
                 </div>
             </div> 
@@ -56,10 +64,10 @@
             <div class="item-rapat">
                 <img src="img/metatah.jpg" alt="Metatah">
                 <div class="overlay-rapat">
-                    <span></span>
+                    <span>Lihat Foto</span>
                 </div>
                 <div class="data-sembunyi">
-                    <h3></h3>
+                    <h3>Upacara Metatah</h3>
                     <p>Oktober 2026</p>
                 </div>
             </div>
@@ -68,10 +76,10 @@
             <div class="item-rapat">
                 <img src="img/p3.jpg" alt="Foto 3">
                 <div class="overlay-rapat">
-                    <span></span>
+                    <span>Lihat Foto</span>
                 </div>
                 <div class="data-sembunyi">
-                    <h3></h3>
+                    <h3>Dokumentasi 3</h3>
                     <p>Oktober 2026</p>
                 </div>
             </div>
@@ -80,20 +88,63 @@
             <div class="item-rapat">
                 <img src="img/p4.jpg" alt="Foto 4">
                 <div class="overlay-rapat">
-                    <span></span>
+                    <span>Lihat Foto</span>
                 </div>
                 <div class="data-sembunyi">
-                    <h3></h3>
+                    <h3>Dokumentasi 4</h3>
                     <p>Oktober 2026</p>
                 </div>
             </div>
             
-        </div> <!-- INI ADALAH PENUTUP GRID YANG SEBELUMNYA HILANG -->
+        </div>
 
         <!-- Tombol Menuju Halaman Galeri Full -->
         <a href="galeri.html" class="btn-emas btn-selengkapnya">Lihat Selengkapnya</a>
         
     </section>
+<div class="info-section" id="tentang">
+    <h2>Tentang Kami</h2>
+    <p>Memperkenalkan setiap kegiatan dan upacara yang dilaksanakan, dan kebersamaan keluarga besar dalam menjaga nilai leluhur.</p>
+</div>
+
+<section class="tentang">
+        <div class="box-kartu">
+        <h4>Visi Kami</h4>
+        <p>
+Menjadikan Nusari sebagai ruang dokumentasi digital yang hidup, tertata, dan mudah diakses oleh seluruh keluarga besar. Kami percaya bahwa setiap rangkaian upacara, gotong royong, dan momen kebersamaan di pura memiliki nilai sejarah yang layak dijaga agar tidak hilang ditelan waktu, sekaligus menjadi pengingat akan indahnya persaudaraan bagi generasi penerus.</p>
+    </div>
+    
+    <div class="box-kartu">
+    <h4>Kegiatan</h4>
+    <p>Setiap kegiatan yang berlangsung di pura merupakan cerminan semangat gotong royong dan kebersamaan keluarga besar. Mulai dari persiapan menjelang piodalan, kerja bakti membersihkan lingkungan pura, pelaksanaan upacara adat, hingga persembahyangan bersama—semuanya terekam di sini sebagai catatan perjalanan dan bentuk rasa syukur kita bersama.</p>
+</div>
+
+    <div class="box-kartu">
+        <h4>Acara</h4>
+        <p>Setiap acara yang digelar bukan sekadar seremonial, melainkan ruang perjumpaan yang mempererat ikatan antar keluarga. Melalui galeri ini, setiap detail prosesi adat, suasana kebersamaan, hingga momen-momen kecil yang penuh makna diabadikan agar dapat terus diceritakan kembali.</p>
+    </div>
+    
+</section>
+
+<section class="tentang-cerita">
+    <!-- Bagian Teks (Kiri) -->
+    <div class="teks-cerita">
+        <h3>Menjaga Warisan & Kenangan Pura</h3>
+        <p>
+            Nusari hadir sebagai ruang arsip digital untuk mendokumentasikan setiap kegiatan 
+            upacara, gotong royong, dan kebersamaan warga di lingkungan pura.
+        </p>
+        <p>
+            Setiap foto yang tersimpan bukan sekadar gambar, melainkan cerita dan kenangan 
+            berharga yang dapat terus dilihat oleh generasi mendatang.
+        </p>
+    </div>
+
+    <!-- Bagian Gambar (Kanan) -->
+    <div class="gambar-cerita">
+        <img src="img/p7.jpg" alt="Dokumentasi Kegiatan Pura Nusari">
+    </div>
+</section>
 
     <!-- ==============================================
          JENDELA LIGHTBOX (AWALNYA TERSEMBUNYI) 
@@ -116,15 +167,40 @@
     </div>
 
     <!-- ==============================================
-         SCRIPT JAVASCRIPT KHUSUS GALERI RAPAT
+         SCRIPT JAVASCRIPT (NAVBAR HAMBURGER & LIGHTBOX)
          ============================================== -->
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             
-            // Ambil semua kotak foto bergaya rapat
+            // --- 1. LOGIKA TOMBOL HAMBURGER NAVBAR ---
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const navLinks = document.getElementById('navLinks');
+            const semuaLink = document.querySelectorAll('.nav-links a');
+
+            if (hamburgerBtn && navLinks) {
+                hamburgerBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    hamburgerBtn.classList.toggle('aktif');
+                    navLinks.classList.toggle('buka');
+                });
+
+                semuaLink.forEach(link => {
+                    link.addEventListener('click', function() {
+                        hamburgerBtn.classList.remove('aktif');
+                        navLinks.classList.remove('buka');
+                    });
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!hamburgerBtn.contains(e.target) && !navLinks.contains(e.target)) {
+                        hamburgerBtn.classList.remove('aktif');
+                        navLinks.classList.remove('buka');
+                    }
+                });
+            }
+
+            // --- 2. LOGIKA LIGHTBOX GALERI RAPAT ---
             const semuaFotoRapat = document.querySelectorAll('.item-rapat');
-            
-            // Ambil elemen Jendela Lightbox
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
             const lightboxJudul = document.getElementById('lightbox-judul');
@@ -132,40 +208,32 @@
             const lightboxDownload = document.getElementById('lightbox-download');
             const btnTutup = document.querySelector('.btn-tutup');
 
-            // Logika Klik Perbesar (Lightbox)
             if (lightbox && btnTutup) {
                 semuaFotoRapat.forEach(foto => {
                     foto.addEventListener('click', function() {
-                        
-                        // 1. Ambil URL Gambar
                         const imgEl = this.querySelector('img');
-                        // 2. Ambil data Judul dan Tanggal dari div yang disembunyikan
                         const judulEl = this.querySelector('.data-sembunyi h3');
                         const tanggalEl = this.querySelector('.data-sembunyi p');
 
                         if (imgEl) {
                             const imgSrc = imgEl.src;
-                            const judulFoto = judulEl ? judulEl.innerText : 'Tanpa Judul';
+                            const judulFoto = (judulEl && judulEl.innerText.trim() !== '') ? judulEl.innerText : 'Dokumentasi Nusari';
                             const tanggalFoto = tanggalEl ? tanggalEl.innerText : '';
 
-                            // 3. Masukkan data ke Jendela Pop-Up (Lightbox)
                             lightboxImg.src = imgSrc;
                             lightboxJudul.innerText = judulFoto;
                             lightboxTanggal.innerText = tanggalFoto;
                             lightboxDownload.href = imgSrc;
                             
-                            // 4. Munculkan Jendela (hapus class sembunyi)
                             lightbox.classList.remove('sembunyi');
                         }
                     });
                 });
 
-                // Tutup Lightbox saat tombol X diklik
                 btnTutup.addEventListener('click', function() {
                     lightbox.classList.add('sembunyi');
                 });
 
-                // Tutup Lightbox saat area gelap di luar gambar diklik
                 lightbox.addEventListener('click', function(e) {
                     if (e.target === lightbox) {
                         lightbox.classList.add('sembunyi');

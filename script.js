@@ -1,8 +1,42 @@
 // Memastikan seluruh HTML selesai dimuat sebelum menjalankan script
 document.addEventListener("DOMContentLoaded", function() {
 
-    // --- 1. AMBIL SEMUA ELEMEN HTML YANG DIBUTUHKAN ---
-    // MENGAMBIL FOTO DARI CLASS BARU (.item-rapat) BUKAN (.card-img)
+    // =========================================================
+    // 1. LOGIKA MENU HAMBURGER (NAVBAR HP)
+    // =========================================================
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    const semuaLink = document.querySelectorAll('.nav-links a');
+
+    if (hamburgerBtn && navLinks) {
+        // Buka / tutup menu saat tombol hamburger diklik
+        hamburgerBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Mencegah event click bocor ke document
+            hamburgerBtn.classList.toggle('aktif');
+            navLinks.classList.toggle('buka');
+        });
+
+        // Otomatis tutup menu saat salah satu link diklik
+        semuaLink.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('aktif');
+                navLinks.classList.remove('buka');
+            });
+        });
+
+        // Otomatis tutup menu jika pengguna mengklik area di luar navbar
+        document.addEventListener('click', (e) => {
+            if (!hamburgerBtn.contains(e.target) && !navLinks.contains(e.target)) {
+                hamburgerBtn.classList.remove('aktif');
+                navLinks.classList.remove('buka');
+            }
+        });
+    }
+
+
+    // =========================================================
+    // 2. AMBIL ELEMEN GALERI & LIGHTBOX
+    // =========================================================
     const semuaFotoRapat = document.querySelectorAll('.item-rapat'); 
     const tombolFilter = document.querySelectorAll('.btn-filter');
 
@@ -14,11 +48,12 @@ document.addEventListener("DOMContentLoaded", function() {
     const btnTutup = document.querySelector('.btn-tutup');
 
 
-    // --- 2. LOGIKA FILTER KATEGORI (Opsional, jika nanti tombolnya ditambah) ---
+    // =========================================================
+    // 3. LOGIKA FILTER KATEGORI
+    // =========================================================
     if (tombolFilter.length > 0) {
         tombolFilter.forEach(tombol => {
             tombol.addEventListener('click', function() {
-                
                 tombolFilter.forEach(t => t.classList.remove('aktif'));
                 this.classList.add('aktif');
 
@@ -36,16 +71,13 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    // --- 3. LOGIKA LIGHTBOX (KLIK PERBESAR GAMBAR UNTUK GALERI RAPAT) ---
+    // =========================================================
+    // 4. LOGIKA LIGHTBOX (KLIK PERBESAR GAMBAR)
+    // =========================================================
     if (lightbox && btnTutup) {
-        
         semuaFotoRapat.forEach(foto => {
             foto.addEventListener('click', function() {
-                
-                // Cari elemen gambar 
                 const imgEl = this.querySelector('img');
-                
-                // Cari elemen judul (h3) dan tanggal (p) dari DALAM div .data-sembunyi
                 const judulEl = this.querySelector('.data-sembunyi h3');
                 const tanggalEl = this.querySelector('.data-sembunyi p');
 
@@ -54,15 +86,11 @@ document.addEventListener("DOMContentLoaded", function() {
                     const judulFoto = judulEl ? judulEl.innerText : 'Tanpa Judul';
                     const tanggalFoto = tanggalEl ? tanggalEl.innerText : '';
 
-                    // Masukkan data tersebut ke dalam jendela Lightbox
-                    lightboxImg.src = imgSrc;
-                    lightboxJudul.innerText = judulFoto;
-                    lightboxTanggal.innerText = tanggalFoto;
+                    if (lightboxImg) lightboxImg.src = imgSrc;
+                    if (lightboxJudul) lightboxJudul.innerText = judulFoto;
+                    if (lightboxTanggal) lightboxTanggal.innerText = tanggalFoto;
+                    if (lightboxDownload) lightboxDownload.href = imgSrc;
                     
-                    // Atur link tombol download
-                    lightboxDownload.href = imgSrc;
-                    
-                    // Munculkan jendela pop-up
                     lightbox.classList.remove('sembunyi');
                 }
             });
@@ -80,5 +108,21 @@ document.addEventListener("DOMContentLoaded", function() {
             }
         });
     }
+
+
+    // =========================================================
+    // 5. TUTUP POP-UP / MENU DENGAN TOMBOL ESCAPE (KEYBOARD)
+    // =========================================================
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            if (lightbox && !lightbox.classList.contains('sembunyi')) {
+                lightbox.classList.add('sembunyi');
+            }
+            if (hamburgerBtn && navLinks && navLinks.classList.contains('buka')) {
+                hamburgerBtn.classList.remove('aktif');
+                navLinks.classList.remove('buka');
+            }
+        }
+    });
 
 });
