@@ -753,7 +753,6 @@ nav {
 @media (max-width: 768px) {
     .tentang-cerita {
         flex-direction: column; /* Tumpuk ke bawah saat dibuka di HP */
-        gap: 25px;
     }
 
     .teks-cerita h3 {
