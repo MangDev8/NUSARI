@@ -136,6 +136,7 @@ nav {
     align-items: center;
     text-align: center;
     padding: 0 5%;
+    
 }
 
 .hero-content {
@@ -196,6 +197,7 @@ nav {
     font-size: 2.2rem;
     margin-bottom: 15px;
     color: #111111;
+    text-shadow: 2px 0 0 grey;
 }
 
 .info-section p {
@@ -658,6 +660,7 @@ nav {
     max-width: 1100px;
     margin: 40px auto;
     padding: 0 5%;
+    
 }
 
 /* Box kartu */
@@ -666,7 +669,7 @@ nav {
     border: 1px solid rgba(191, 149, 63, 0.25);
     border-radius: 14px;
     padding: 25px 22px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); /* Typo angka 1 sudah diperbaiki jadi 0 */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); /* Typo angka 1 sudah diperbaiki jadi 0 */
     
     flex: 1 1 280px;           /* Lebar fleksibel, otomatis 3 kolom di PC & 1 kolom di HP */
     max-width: 340px;          /* Batas lebar maksimal */
@@ -769,3 +772,5 @@ nav {
         box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
     }
 }
+
+
