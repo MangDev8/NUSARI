@@ -761,6 +761,8 @@ nav {
     .teks-cerita h3 {
         font-size: 1.35rem;
         text-align: center;
+        text-shadow: 1px 0 0 grey;
+}
     }
 
     .teks-cerita p {
